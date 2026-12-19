@@ -1,0 +1,101 @@
+/* =========================================================
+   Légende des symboles : chaque lettre ou sigle utilisé dans une formule
+   est expliqué sous les formules de la fiche et à la fin du corrigé.
+   GL = dictionnaire commun [affichage, signification].
+   SYM[thème] = { f : symboles de la fiche, x : symboles du corrigé }.
+   Une entrée peut être une clé de GL ou un couple [affichage, signification] propre au thème.
+   ========================================================= */
+const GL={
+ VNC:['VNC','valeur nette comptable = valeur d\'origine − amortissements cumulés'],
+ CCA:['CCA','charge constatée d\'avance (compte 486)'],PCA:['PCA','produit constaté d\'avance (compte 487)'],
+ ICNE:['ICNE','intérêts courus non échus, rattachés à l\'exercice (compte 1688)'],
+ K:['K','capital emprunté (montant de l\'emprunt)'],C:['C','capital placé ou emprunté'],
+ i:['i','taux d\'intérêt de la période (en décimal : 4 % = 0,04)'],t:['t','taux d\'intérêt ou d\'actualisation par période (en décimal)'],
+ n:['n','nombre de périodes (années le plus souvent)'],k:['k','numéro de la période (1, 2, …, n)'],
+ a:['a','annuité constante (montant versé à chaque période)'],
+ C0:['C<sub>0</sub>','valeur aujourd\'hui (valeur actuelle)'],Cn:['C<sub>n</sub>','valeur dans n périodes (valeur acquise)'],
+ V0:['V<sub>0</sub>','valeur actuelle d\'une suite d\'annuités'],Vn:['V<sub>n</sub>','valeur acquise d\'une suite d\'annuités'],
+ VA:['VA','valeur actuelle'],VAcq:['VAcq','valeur acquise'],
+ ta:['t<sub>a</sub>','taux annuel'],tm:['t<sub>m</sub>','taux mensuel'],
+ N:['N','nombre d\'actions avant l\'opération (actions anciennes)'],nA:['n','nombre d\'actions nouvelles émises'],
+ V:['V','valeur (cours) d\'une action avant l\'opération'],P:['P','prix d\'émission d\'une action nouvelle'],
+ DPS:['DPS','droit préférentiel de souscription : droit des anciens actionnaires de souscrire en priorité'],
+ MC:['MC','marge commerciale'],VAj:['VA','valeur ajoutée'],EBE:['EBE','excédent brut d\'exploitation'],
+ RE:['RE','résultat d\'exploitation'],RCAI:['RCAI','résultat courant avant impôt'],RExc:['RExc','résultat exceptionnel'],
+ CAF:['CAF','capacité d\'autofinancement'],SI:['SI','stock initial'],SF:['SF','stock final'],
+ FRNG:['FRNG','fonds de roulement net global'],BFR:['BFR','besoin en fonds de roulement'],
+ BFRE:['BFRE','besoin en fonds de roulement d\'exploitation'],BFRHE:['BFRHE','besoin en fonds de roulement hors exploitation'],
+ I0:['I<sub>0</sub>','montant de l\'investissement initial'],dBFR:['ΔBFR','variation du besoin en fonds de roulement'],
+ VAN:['VAN','valeur actuelle nette'],TRI:['TRI','taux de rentabilité interne (taux qui annule la VAN)'],IP:['IP','indice de profitabilité'],
+ IS:['IS','taux de l\'impôt sur les sociétés (25 %)'],
+ AE:['AE','actif économique = immobilisations d\'exploitation + BFRE'],Re:['Re','rentabilité économique (après impôt)'],
+ Rf:['Rf','rentabilité financière (des capitaux propres)'],D:['D','dettes financières'],CP:['CP','capitaux propres'],
+ DFL:['DFL','degré de levier financier'],
+ MCV:['MCV','marge sur coût variable = CA − charges variables'],SR:['SR','seuil de rentabilité'],CF:['CF','charges fixes'],
+ CV:['CV','charges (coûts) variables'],MS:['MS','marge de sécurité = CA − SR'],CA:['CA','chiffre d\'affaires'],
+ ER:['E(R)','rentabilité espérée (attendue) d\'un titre'],rf:['r<sub>f</sub>','taux sans risque (emprunts d\'État)'],
+ beta:['β','bêta : sensibilité du titre aux variations du marché'],Rm:['R<sub>m</sub>','rentabilité du marché'],
+ cov:['Cov, Var','covariance et variance des rentabilités'],
+ ba:['β<sub>a</sub> (ou β<sub>u</sub>)','bêta désendetté, de l\'actif économique'],bc:['β<sub>c</sub> (ou β<sub>L</sub>)','bêta des capitaux propres d\'une entreprise endettée'],
+ kcp:['K<sub>cp</sub> (ou k<sub>e</sub>)','coût des capitaux propres'],kd:['K<sub>d</sub> (ou k<sub>d</sub>)','coût de la dette avant impôt'],
+ CMPC:['CMPC','coût moyen pondéré du capital'],
+ Rp:['R<sub>p</sub>, σ<sub>p</sub>','rentabilité et risque (écart-type) du portefeuille'],w:['w','part du portefeuille investie dans le titre A'],
+ sAB:['σ<sub>A</sub>, σ<sub>B</sub>, ρ','écarts-types des titres A et B, coefficient de corrélation'],
+ Cpn:['C','coupon annuel = nominal × taux facial'],Rb:['R','prix de remboursement de l\'obligation'],
+ r:['r','taux de rendement exigé par le marché'],y:['y','taux de rendement actuariel du marché'],
+ Dur:['D','duration, durée de vie moyenne des flux (en années)'],
+ FTD:['FTD (ou FCF)','flux de trésorerie disponible pour l\'entreprise'],VE:['VE','valeur de l\'entreprise (actif économique)'],
+ VT:['VT','valeur terminale, valeur au-delà de l\'horizon de prévision'],g:['g','taux de croissance à l\'infini des flux'],
+ ANCC:['ANCC','actif net comptable corrigé'],CPNE:['CPNE','capitaux permanents nécessaires à l\'exploitation'],
+ B:['B','bénéfice (résultat) annuel'],GW:['GW','goodwill'],PER:['PER','price earning ratio = cours / bénéfice par action'],
+ S:['S','cours actuel de l\'action (sous-jacent)'],Ks:['K','prix d\'exercice (strike)'],rT:['r','taux sans risque annuel'],
+ T:['T','durée jusqu\'à l\'échéance (en années)'],sig:['σ','volatilité annuelle du cours'],Nx:['N(x)','probabilité qu\'une loi normale centrée réduite soit inférieure à x'],
+ d12:['d<sub>1</sub>, d<sub>2</sub>','paramètres intermédiaires de Black-Scholes'],Cc:['C','valeur du call (option d\'achat)'],Pp:['P','valeur du put (option de vente)'],
+ ud:['u, d','coefficients de hausse et de baisse du cours sur une période (binomial)'],
+ SuSd:['S<sub>u</sub>, S<sub>d</sub>, C<sub>u</sub>, C<sub>d</sub>','cours et valeurs du call après hausse (u) ou baisse (d)'],
+ pb:['p','probabilité risque neutre de hausse'],delta:['Delta','nombre d\'actions pour couvrir un call vendu'],
+ Sc:['S','cours de change au comptant (1 € = S devises)'],F:['F','cours de change à terme'],
+ ie:['i<sub>€</sub>','taux d\'intérêt de l\'euro'],idv:['i<sub>dev</sub> (ou i<sub>$</sub>)','taux d\'intérêt de la devise'],
+ j:['j','durée en jours'],
+ JV:['JV','juste valeur'],IDA:['IDA','impôt différé actif (économie d\'impôt future)'],IDP:['IDP','impôt différé passif (impôt futur à payer)'],
+ VC:['VC','valeur comptable'],
+ Pr:['P<sub>r</sub>','prix (ou coût unitaire) réel'],Pb:['P<sub>p</sub>','prix (ou coût unitaire) préétabli ou budgété'],
+ Qr:['Q<sub>r</sub>','quantité réelle'],Qp:['Q<sub>p</sub>','quantité préétablie pour la production réelle'],
+ CRc:['CR','coût réel du centre'],BFc:['BF(AR)','budget flexible calculé pour l\'activité réelle'],
+ CPc:['CP(AR), CP(AP)','coût préétabli de l\'activité réelle, de l\'activité préétablie'],
+ AR:['AR','activité réelle (heures réellement travaillées)'],AP:['AP','activité préétablie (heures prévues pour la production réelle)'],
+ MOD:['MOD','main-d\'œuvre directe'],HM:['HM','heure-machine'],GVT:['GVT','glissement vieillesse technicité : hausse due à l\'ancienneté et aux promotions'],
+ UGT:['UGT','unité génératrice de trésorerie : plus petit groupe d\'actifs générant des flux indépendants'],VR:['VR','valeur recouvrable'],
+ CK:['C(K)','coût total en fonction du nombre de kilomètres K'],
+ SS:['SS','seuil de signification'],MOY:['Σ','somme de tous les termes']
+};
+const SYM={
+ amort:{f:['VNC']},cession:{f:['VNC'],x:['VNC']},regul:{f:['CCA','PCA']},
+ emprunt:{f:['K','i','n','ICNE'],x:['C','t','n']},
+ capital:{f:['N','nA','V','P','DPS'],x:['DPS']},dpsren:{f:['N','nA','V','P','DPS'],x:['DPS']},
+ oblig:{f:['t','k',['Σ','somme des flux actualisés']],x:['t','n']},
+ mathfi:{f:[['I','intérêts produits'],['C','capital placé'],['t','taux par période (en décimal) ; en intérêts simples, taux annuel'],['n','nombre de périodes ; en intérêts simples, nombre de jours'],'C0','Cn','VA','VAcq','a','ta','tm'],x:['C0','Cn','V0','Vn','a','t','n','tm']},
+ sig:{f:['MC','VAj','EBE','CAF','IS'],x:['MC','VAj','EBE','RE','RCAI','RExc','CAF','SI','SF']},
+ bilfct:{f:['FRNG','BFRE','BFR'],x:['FRNG','BFR','BFRE','BFRHE']},
+ invest:{f:['CA','IS','I0','dBFR','t','k','VAN','TRI'],x:['VAN','IP','TRI']},
+ levier:{f:['Re','AE','i','IS','D','CP','Rf'],x:['RE','AE','Re','Rf','D','CP','i',['t','taux de l\'impôt sur les sociétés (25 %)'],'DFL']},
+ seuil:{f:['CA','MCV','SR','MS','CF'],x:['MCV','SR','CF']},
+ medaf:{f:['ER','rf','beta',['R<sub>i</sub>','rentabilité du titre étudié'],'Rm','cov','ba','bc','D','CP','IS','kcp','kd','CMPC'],x:['Rp','w','sAB','kcp','rf','beta','Rm','CMPC','kd','ba','bc','D','CP',['t','taux de l\'impôt sur les sociétés']]},
+ obli:{f:['Cpn','r','Rb','n','k','Dur',['Δr','variation du taux de marché (en décimal)']],x:[['t','date du flux (1, 2, …)'],'y','Dur']},
+ dcf:{f:['FTD','VT','g','CMPC','VE',['n','dernière année de l\'horizon de prévision']],x:['FTD','VT','g','CMPC']},
+ gw:{f:['ANCC','CPNE','t','n'],x:['ANCC','B',['r','taux de rémunération normale des capitaux engagés'],['i','taux d\'actualisation de la rente'],'n','GW','PER']},
+ options:{f:['S','Ks','rT','T','sig','Nx','d12','Cc','Pp'],x:['Cc','Pp','S','Ks','rT','T','d12','Nx','ud','SuSd','pb','delta']},
+ change:{f:['Sc','F','ie','idv',['n','durée en jours']],x:['Sc','F','ie','idv','j']},
+ goodwill:{f:['JV']},marges:{f:['IDA'],x:['IDA']},idiff:{f:['VC','IDA','IDP'],x:['IDA','IDP']},
+ ecartca:{f:['Pr','Pb','Qr',['Q<sub>b</sub>','quantité budgétée']],x:['MOY']},
+ ecartcout:{f:['Pr','Pb','Qr','Qp','CV','CRc','BFc','CPc','AR','AP'],x:['MOD']},
+ masse:{f:['GVT']},abc:{x:['MOD',['h','heure']]},extern:{x:['CK',['K','nombre de kilomètres parcourus']]},
+ ias37:{f:['t',['n','nombre d\'années avant la sortie de ressources']]},
+ ias36:{f:['JV','UGT','VR'],x:['UGT']},audit:{f:['SS']},coutfin:{f:['IS','TRI']}
+};
+/* Construit la légende HTML d'une liste de symboles */
+function legende(list,titre){
+  if(!list||!list.length)return '';
+  const rows=list.map(e=>Array.isArray(e)?e:GL[e]).filter(Boolean);
+  return `<div class="leg"><p class="leg-t">${titre}</p><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices compta-finance</title>
+<meta name="claude:search" content="Plateforme d'entraînement en comptabilité et finance pour l'agrégation d'économie et gestion, organisée par UE du DCG et du DSCG. Chaque exercice est généré à la demande avec des données chiffrées aléatoires, trois niveaux de difficulté, une vérification des réponses et un corrigé détaillé. Un parcours en douze étapes prépare l'épreuve d'option B de l'agrégation 2027, avec des épreuves blanches de 5 heures. Un entraînement ciblé propose en priorité les thèmes les moins réussis, et des cas de synthèse réunissent plusieurs thèmes autour d'une même entreprise. Ressemble à un cahier d'exercices interactif ou à un générateur de cas pratiques.">
+<meta name="description" content="Exercices de comptabilité et de finance générés à l'infini, classés par UE (DCG 6, 9, 10, DSCG 2, 4) et par niveau, avec corrigés détaillés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--card:light-dark(#ffffff,#0b3040);
+--soft:light-dark(#c9e6f0,#0f3a4c);--line:light-dark(#b4d6e2,#1d5064);--mut:light-dark(#3d5a66,#9cc0cd);
+--acc:#ff2e7e;--acc-ink:#fff;--ok:light-dark(#0a7a4a,#4fd39a);--ko:light-dark(#c4123f,#ff7aa5);--hd:light-dark(#06222e,#031820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#e6f4f9;padding-top:22px}
+header .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+header h1{font-size:clamp(28px,4.4vw,48px);font-weight:700}
+header p{margin:6px 0 0;color:#9cc0cd;max-width:62ch}
+.stats{display:flex;gap:22px}
+.stats b{display:block;font:700 28px/1 "Space Grotesk",sans-serif;color:#fff}
+.stats span{font-size:13px;color:#9cc0cd}
+nav.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;color:#cfe7ef;text-decoration:none;padding:12px 13px 13px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px;min-height:44px}
+nav.tabs a small{display:block;font-weight:400;font-size:13px;color:#8fb3c0}
+@media(min-width:900px){nav.tabs{flex-wrap:wrap;overflow:visible}}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav.tabs a[aria-current=page] small{color:var(--mut)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.th:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding-top:24px;padding-bottom:48px}
+.grid{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+aside h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mut);margin:0 0 8px}
+.ths{display:flex;flex-direction:column;gap:4px}
+@media(max-width:860px){.ths{flex-direction:row;overflow-x:auto;padding-bottom:6px}.th{flex:none;max-width:230px}}
+.th{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:10px 12px;color:var(--ink);font:500 15px/1.3 Inter,sans-serif;cursor:pointer;min-height:44px}
+.th:hover{background:var(--soft)}
+.th[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.th small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.ue-desc{font-size:14px;color:var(--mut);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;padding:9px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:600 15px Inter,sans-serif;cursor:pointer;min-height:44px;background:var(--soft);color:var(--ink)}
+.btn.pri{background:var(--acc);color:var(--acc-ink)}
+.btn:hover{filter:brightness(1.06)}
+.seed{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);margin-left:auto}
+.seed input{width:96px;font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ex{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 1px 0 var(--line)}
+.ex h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tag{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.tag.lv{background:var(--ink);color:var(--bg)}
+.ctx p{margin:0 0 10px}
+.ctx ul,.ctx ol{margin:0 0 10px;padding-left:22px}
+h3{font-size:19px;margin:22px 0 10px}
+.scroll{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.jr{margin:6px 0 14px}
+.jr caption{caption-side:top;text-align:left;font-weight:600;font-size:14px;padding:4px 0;color:var(--mut)}
+.jr td.c{padding-left:28px}
+.todo{counter-reset:q;list-style:none;padding:0;margin:0}
+.todo.plain li{padding-left:0}.todo.plain li::before{display:none}
+.todo li{counter-increment:q;position:relative;padding-left:34px;margin:0 0 8px}
+.todo li::before{content:counter(q);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 13px/24px Inter,sans-serif;text-align:center}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin:8px 0 16px}
+.ans label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:500}
+.ans .f{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.ans input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;width:100%}
+.ans select{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;width:100%}
+.ans select option{color:#06222e;background:#fff}
+/* Onglet Méthode : entraînement débit / crédit */
+.drill{background:var(--soft);border-radius:14px;padding:16px;margin:12px 0 20px}
+.drill h3{margin-top:0}
+.op{font-weight:600;font-size:17px}
+.okt{color:var(--ok);font-weight:600}.kot{color:var(--ko);font-weight:600}
+/* Fiche de cours dépliable, au-dessus de l'exercice */
+.fiche{background:var(--card,var(--bg));border:1px solid var(--line);border-left:4px solid var(--acc,#ff2e7e);border-radius:14px;margin:0 0 16px;padding:0 18px}
+.fiche summary{cursor:pointer;font:600 16px 'Space Grotesk',sans-serif;padding:14px 0;min-height:44px;list-style-position:inside}
+.fiche .fc{padding:0 0 16px}
+.fiche h3{font-size:15px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.fiche p,.fiche li,.fiche dd{line-height:1.55}
+.fiche dl{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:6px 16px;margin:0}
+.fiche dt{font-weight:600}.fiche dd{margin:0;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.fiche dl{grid-template-columns:1fr}.fiche dd{margin-bottom:8px}}
+.fiche ol,.fiche ul{margin:0;padding-left:20px}
+.fiche ul.pg li::marker{content:'⚠ '}
+/* Légende des symboles */
+.leg{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.leg-t{font-weight:600;margin:0 0 6px}
+.leg dl{display:grid;grid-template-columns:minmax(0,max-content) 1fr;gap:4px 14px;margin:0}
+.leg dt{font-weight:600;white-space:nowrap}.leg dd{margin:0}
+.fiche .exm{background:var(--soft);border-radius:12px;padding:12px 14px}
+.fiche .exm-t{font-weight:600;margin:0 0 6px}
+.fiche .exm table{background:var(--card)}
+.fiche ul{padding-left:20px}
+.ans .u{padding:0 12px;color:var(--mut);font-size:14px}
+.ans .ok .f{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.ans .ko .f{border-color:var(--ko);box-shadow:0 0 0 2px var(--ko)}
+.ans .fb{font-size:13px;min-height:1em}
+.ans .ok .fb{color:var(--ok)}.ans .ko .fb{color:var(--ko)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.score{font-weight:600}
+.cor{margin-top:22px;border-top:2px solid var(--ink);padding-top:6px}
+.cor[hidden]{display:none}
+.cor .f{background:var(--soft);border-radius:10px;padding:10px 14px;margin:6px 0 12px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.note{font-size:14px;color:var(--mut)}
+.key{color:var(--acc);font-weight:700}
+.prog{display:grid;gap:18px}
+.prow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 90px;gap:12px;align-items:center}
+.ptrack{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}
+.ptrack i{display:block;height:100%;background:var(--acc)}
+ol.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:16px}
+.step{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}.sh>div{flex:1}.sh h3{margin:2px 0 4px;font-size:18px}
+.sn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 16px/34px "Space Grotesk",sans-serif;text-align:center}
+.pc{font:700 20px "Space Grotesk",sans-serif;color:var(--acc)}
+.gos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn.go{text-align:left;font-size:14px;padding:8px 14px}.btn.go small{display:block;font-weight:400;font-size:13px;opacity:.8}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+details.qc{border-top:1px solid var(--line);padding:8px 0}details.qc summary{cursor:pointer;font-weight:600;min-height:32px}details.qc ul{margin:6px 0 4px}
+h3.dos{font-size:22px;margin-top:30px;padding-top:12px;border-top:2px solid var(--ink)}
+.chrono{font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc)}
+footer{background:var(--hd);color:#9cc0cd;font-size:14px;padding-top:28px;padding-bottom:28px}
+footer p{margin:0 0 8px;max-width:80ch}
+@media(max-width:860px){.ue-desc{display:none}}
+@media(max-width:600px){table{font-size:13px}.seed{margin-left:0}.prow{grid-template-columns:minmax(0,1fr) 70px}.ptrack{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Exercices compta-finance</h1>
+    <p>Entraînement pour l'agrégation d'économie et gestion, option B. Chaque exercice est tiré au hasard : de nouveaux chiffres, de nouveaux contextes, un corrigé détaillé.</p>
+   </div>
+   <div class="stats" aria-live="polite">
+    <div><b id="st-n">0</b><span>exercices faits</span></div>
+    <div><b id="st-r">–</b><span>réponses justes</span></div>
+   </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Unités d'enseignement"></nav>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap" id="app">
+  <p>Chargement des exercices…</p>
+ </div>
+</main>
+<footer class="band">
+ <div class="wrap">
+  <p>Les thèmes suivent les programmes du DCG, du DSCG et de l'option B de l'agrégation externe (session 2027). Les entreprises, montants et taux sont fictifs et tirés au hasard ; les taux de cotisations sociales sont simplifiés.</p>
+  <p>Conventions : PCG en vigueur depuis 2025 (règlement ANC 2022-06), TVA à 20 %, IS à 25 %, prorata temporis en mois pour les amortissements, année de 360 jours pour les intérêts à court terme. Votre progression reste enregistrée dans ce navigateur uniquement.</p>
+ </div>
+</footer>
