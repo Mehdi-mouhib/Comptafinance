@@ -3,6 +3,8 @@
 Site d'entraînement en comptabilité et finance pour l'agrégation d'économie et gestion (option B, session 2027) et les UE du DCG et du DSCG.
 Les exercices sont générés à la demande, avec trois niveaux, une correction automatique et un corrigé détaillé. Le site comprend aussi des fiches de cours, un onglet Méthode, un parcours d'agrégation et des épreuves blanches.
 
+Le tuteur IA (aide de Claude sur chaque exercice) ne fonctionne que dans la version hébergée sur claude.ai : ici, son bouton reste masqué automatiquement.
+
 ## Contenu du dépôt
 
 - `index.html` : le site complet, prêt à être mis en ligne (un seul fichier, sans base de données).

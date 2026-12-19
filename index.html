@@ -109,6 +109,22 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .fiche .exm-t{font-weight:600;margin:0 0 6px}
 .fiche .exm table{background:var(--card)}
 .fiche ul{padding-left:20px}
+/* Tuteur IA : bouton flottant et panneau latéral (plein écran sur mobile) */
+.tut-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:12px 18px;font:600 15px Inter,sans-serif;min-height:48px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.tut-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tut{position:fixed;z-index:60;inset:0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;padding:14px 16px;gap:10px}
+.tut[hidden]{display:none}
+@media (min-width:760px){.tut{inset:auto 16px 16px auto;width:420px;height:min(680px,calc(100vh - 32px));border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}}
+.tut-h{display:flex;align-items:center;gap:8px}.tut-h h2{flex:1;margin:0;font-size:19px}
+.tut-r{display:flex;flex-wrap:wrap;gap:6px}.tut-r .btn{font-size:13px;padding:6px 10px;min-height:36px}
+.tut-m{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.tm{border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.5;max-width:92%}
+.tm p{margin:4px 0}.tm ul{margin:4px 0;padding-left:18px}
+.tu{align-self:flex-end;background:var(--soft);white-space:pre-wrap}.ta{align-self:flex-start;border:1px solid var(--line)}
+.tut-f{display:flex;gap:8px;align-items:flex-end}
+.tut-f textarea{flex:1;resize:vertical;min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px Inter,sans-serif;padding:8px 10px}
+.tut-n{font-size:12px;color:var(--mut);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ans .u{padding:0 12px;color:var(--mut);font-size:14px}
 .ans .ok .f{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
 .ans .ko .f{border-color:var(--ko);box-shadow:0 0 0 2px var(--ko)}
@@ -1908,5 +1924,110 @@ function start(d){
   bind();go();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+/* =========================================================
+   Tuteur IA : panneau d'aide qui s'appuie sur Claude (capacité « sample »).
+   - Visible uniquement quand Claude est disponible (sur claude.ai) ;
+     ailleurs (Netlify, GitHub) le bouton reste caché.
+   - Connaît l'exercice affiché, les réponses saisies, le corrigé et la fiche du thème.
+   - Trois raccourcis : expliquer le corrigé, analyser mes erreurs, corriger une rédaction.
+   ========================================================= */
+let TUT={sample:null,open:false,msgs:[],busy:false,ctl:null};
+
+// Texte brut à partir du HTML des exercices (pour l'envoyer à Claude)
+const brut=h=>String(h||'').replace(/<sub>(.*?)<\/sub>/g,'_$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<\/(p|li|tr|h3|div|caption)>/g,'\n').replace(/<(td|th)[^>]*>/g,' | ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+
+// Contexte envoyé à chaque question : exercice affiché, réponses de l'étudiant, corrigé, fiche
+function tutContexte(){
+  if(!EX||!CUR||['agregation','methode','progression'].includes(S.ue))return 'Aucun exercice n\'est affiché pour le moment.';
+  const th=CUR.th&&typeof FICHE!=='undefined'?FICHE[CUR.th]:null;
+  const rep=EX.q.map((q,i)=>`- ${brut(q.l)} : réponse de l'étudiant = ${S.vals['a'+i]?S.vals['a'+i]:'(vide)'} ; valeur attendue = ${f(q.v,q.d)} ${q.u}`).join('\n');
+  return `EXERCICE AFFICHÉ : ${brut(EX.t)} (niveau ${NIV[(CUR.lv||1)-1]})
+ÉNONCÉ :
+${brut(EX.ctx).slice(0,3500)}
+TRAVAIL À FAIRE : ${(EX.todo||[]).map(brut).join(' / ')}
+RÉPONSES CHIFFRÉES :
+${rep}
+CORRIGÉ OFFICIEL DU SITE (fiable, calculé par programme) :
+${brut(EX.cor).slice(0,6000)}
+${th?`FICHE DE COURS DU THÈME : ${th.e}`:''}`;
+}
+const TUT_REGLES=`Tu es le tuteur d'un site d'entraînement en comptabilité et finance (DCG, DSCG, agrégation d'économie et gestion option B, session 2027). Tu t'adresses à un étudiant francophone.
+Règles :
+- Réponds en français clair, en phrases complètes, sans jargon inutile ; définis chaque sigle ou symbole la première fois.
+- Référentiel : PCG en vigueur depuis 2025 (règlement ANC 2022-06 : cessions en 757/657), TVA 20 %, IS 25 %, normes IFRS pour le DSCG 4.
+- Quand un exercice est affiché, appuie-toi sur son corrigé officiel : ne contredis jamais ses chiffres. Si l'étudiant s'est trompé, montre précisément à quelle étape et pourquoi.
+- Pas de chiffre inventé : n'utilise que les données de l'énoncé et du corrigé, ou des calculs que tu détailles.
+- Sois pédagogue : méthode, raisonnement, puis résultat. Réponse de 250 mots au plus, sauf si on te demande un développement.
+- Mise en forme autorisée : paragraphes, listes à tirets, **gras**. Pas de tableau ni de titre.`;
+
+const TUT_RACC={
+ cor:'Explique-moi le corrigé de cet exercice étape par étape, en insistant sur la logique de chaque calcul et de chaque écriture.',
+ err:'Compare mes réponses aux valeurs attendues. Pour chaque réponse fausse ou vide, explique l\'erreur probable et la bonne méthode. Si tout est juste, propose-moi une question pour aller plus loin.',
+ red:null
+};
+
+// Affichage sûr : on échappe tout, puis on rétablit seulement le gras, les listes et les paragraphes
+function tutFormat(t){
+  const lignes=esc(t).split('\n');let h='',ul=false;
+  for(const l of lignes){const m=l.match(/^\s*[-•*]\s+(.*)/);
+    if(m){if(!ul){h+='<ul>';ul=true}h+=`<li>${m[1]}</li>`}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+=`<p>${l}</p>`}}
+  if(ul)h+='</ul>';
+  return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+}
+function tutRender(){
+  const box=$('tut-msgs');if(!box)return;
+  box.innerHTML=TUT.msgs.length?TUT.msgs.map(m=>`<div class="tm ${m.role==='user'?'tu':'ta'}">${m.role==='user'?`<p>${esc(m.show||m.content)}</p>`:tutFormat(m.content||'…')}</div>`).join(''):
+   `<p class="note">Posez une question de cours, ou utilisez un raccourci : le tuteur connaît l'exercice affiché, vos réponses et le corrigé.</p>`;
+  box.scrollTop=box.scrollHeight;
+}
+async function tutAsk(question,show){
+  if(TUT.busy||!TUT.sample||!question.trim())return;
+  TUT.msgs.push({role:'user',content:question,show});TUT.msgs.push({role:'assistant',content:''});
+  TUT.busy=true;tutRender();$('tut-st').textContent='Le tuteur réfléchit…';$('tut-send').disabled=true;
+  // Claude ne garde pas de mémoire : on renvoie les règles, le contexte du moment et l'historique
+  const hist=TUT.msgs.slice(0,-1).slice(-9).map((m,k,a)=>({role:m.role,content:k===a.length-1?`${TUT_REGLES}\n\n${tutContexte()}\n\nQUESTION DE L'ÉTUDIANT :\n${m.content}`:m.content}));
+  while(hist.length&&hist[0].role!=='user')hist.shift();
+  const out=TUT.msgs[TUT.msgs.length-1];TUT.ctl=new AbortController();
+  try{
+    const r=await TUT.sample(hist,{cache:false,signal:TUT.ctl.signal,onText:({text})=>{out.content=text;tutRender()}});
+    out.content=r.text+(r.truncated?'\n(réponse tronquée)':'');$('tut-st').textContent='';
+  }catch(e){
+    const c=e?.code;out.content=e?.text||'';
+    if(c==='not_granted'||c==='sampling_disabled'){$('tut-st').textContent='Accès à Claude refusé : le tuteur est désactivé.';$('tut-btn').hidden=true}
+    else $('tut-st').textContent=c==='rate_limited'?'Trop de demandes pour le moment : réessayez dans quelques minutes.':c==='cancelled'?'Réponse interrompue.':'La réponse a échoué ; vous pouvez reformuler.';
+    if(!out.content)TUT.msgs.splice(-2,2);
+  }
+  TUT.busy=false;$('tut-send').disabled=false;tutRender();
+}
+function tutToggle(force){
+  TUT.open=force??!TUT.open;$('tut').hidden=!TUT.open;$('tut-btn').setAttribute('aria-expanded',TUT.open);
+  if(TUT.open){tutRender();$('tut-q').focus()}else $('tut-btn').focus();
+}
+// Construction du panneau et des événements
+async function tutInit(){
+  document.body.insertAdjacentHTML('beforeend',`<button class="tut-btn" id="tut-btn" hidden aria-expanded="false" aria-controls="tut">Tuteur IA</button>
+  <aside class="tut" id="tut" hidden aria-label="Tuteur IA">
+   <div class="tut-h"><h2>Tuteur IA</h2><button class="btn" id="tut-clear">Effacer</button><button class="btn" id="tut-x" aria-label="Fermer le tuteur">✕</button></div>
+   <div class="tut-r"><button class="btn" data-tut="cor">Expliquer le corrigé</button><button class="btn" data-tut="err">Analyser mes erreurs</button><button class="btn" data-tut="red">Corriger une rédaction</button></div>
+   <div class="tut-m" id="tut-msgs" aria-live="polite"></div>
+   <p class="note" id="tut-st" aria-live="polite"></p>
+   <form class="tut-f" id="tut-f"><label class="sr" for="tut-q">Votre question</label><textarea id="tut-q" rows="3" placeholder="Votre question, ou votre rédaction à corriger…"></textarea><button class="btn pri" id="tut-send">Envoyer</button></form>
+   <p class="tut-n">Réponses rédigées par Claude, à vérifier avec le corrigé et vos cours.</p>
+  </aside>`);
+  $('tut-btn').onclick=()=>tutToggle();$('tut-x').onclick=()=>tutToggle(false);
+  $('tut-clear').onclick=()=>{TUT.ctl?.abort();TUT.msgs=[];$('tut-st').textContent='';tutRender()};
+  $('tut-f').onsubmit=e=>{e.preventDefault();const q=$('tut-q');const v=q.value;
+    if(q.dataset.mode==='red'){q.dataset.mode='';tutAsk(`Corrige ma rédaction comme un correcteur de concours : exactitude des notions et des chiffres, structure, vocabulaire. Donne une note indicative sur 20, les points forts, les erreurs, puis une version améliorée courte.\n\nMA RÉDACTION :\n${v}`,`Correction de ma rédaction :\n${v}`)}
+    else tutAsk(v);q.value='';q.placeholder='Votre question, ou votre rédaction à corriger…'};
+  $('tut-q').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('tut-f').requestSubmit()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TUT.open)tutToggle(false)});
+  document.querySelector('.tut-r').onclick=e=>{const k=e.target.dataset?.tut;if(!k)return;
+    if(k==='red'){const q=$('tut-q');q.dataset.mode='red';q.placeholder='Collez ici votre rédaction (réponse à une question de réflexion, commentaire…), puis Envoyer.';q.focus();return}
+    tutAsk(TUT_RACC[k],k==='cor'?'Explique-moi le corrigé.':'Analyse mes erreurs.')};
+  // Le bouton n'apparaît que si Claude est disponible dans cette page
+  TUT.sample=await window.claude?.use?.('sample');
+  if(TUT.sample)$('tut-btn').hidden=false;
+}
+tutInit();
 
 }</script></body></html>

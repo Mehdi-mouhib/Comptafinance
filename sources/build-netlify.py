@@ -14,7 +14,7 @@ ff='''<!-- Polices hébergées sur le site (pas d'appel à Google : conforme RGP
 h=h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','').replace('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">\n',ff)
 assert 'googleapis' not in h
 h=h.replace("Votre progression reste enregistrée dans ce navigateur uniquement.</p>","Votre progression reste enregistrée dans ce navigateur uniquement.</p>\n  <p><a href=\"mentions-legales.html\">Mentions légales et confidentialité</a></p>")
-js=''.join(open(SRC+f).read() for f in 'lib.js g_dcg9.js g_dcg10.js g_dcg6.js g_dscg2.js g_dscg4.js g_agr.js g_meth.js g_fiche.js g_fiche2.js g_sym.js app.js'.split())
+js=''.join(open(SRC+f).read() for f in 'lib.js g_dcg9.js g_dcg10.js g_dcg6.js g_dscg2.js g_dscg4.js g_agr.js g_meth.js g_fiche.js g_fiche2.js g_sym.js app.js g_tuteur.js'.split())
 R=[("La rédaction par Claude n\\'est pas disponible ici : la version standard reste utilisable.","Cas présenté dans sa version standard, entièrement calculée."),
 ("st.textContent='Connexion à Claude…';","st.textContent='';"),
 (" Cliquez sur « Rédiger avec Claude » pour obtenir des éléments de réponse.",""),

@@ -106,6 +106,22 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 .fiche .exm-t{font-weight:600;margin:0 0 6px}
 .fiche .exm table{background:var(--card)}
 .fiche ul{padding-left:20px}
+/* Tuteur IA : bouton flottant et panneau latéral (plein écran sur mobile) */
+.tut-btn{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:12px 18px;font:600 15px Inter,sans-serif;min-height:48px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.tut-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tut{position:fixed;z-index:60;inset:0;background:var(--card);color:var(--ink);display:flex;flex-direction:column;padding:14px 16px;gap:10px}
+.tut[hidden]{display:none}
+@media (min-width:760px){.tut{inset:auto 16px 16px auto;width:420px;height:min(680px,calc(100vh - 32px));border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}}
+.tut-h{display:flex;align-items:center;gap:8px}.tut-h h2{flex:1;margin:0;font-size:19px}
+.tut-r{display:flex;flex-wrap:wrap;gap:6px}.tut-r .btn{font-size:13px;padding:6px 10px;min-height:36px}
+.tut-m{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.tm{border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.5;max-width:92%}
+.tm p{margin:4px 0}.tm ul{margin:4px 0;padding-left:18px}
+.tu{align-self:flex-end;background:var(--soft);white-space:pre-wrap}.ta{align-self:flex-start;border:1px solid var(--line)}
+.tut-f{display:flex;gap:8px;align-items:flex-end}
+.tut-f textarea{flex:1;resize:vertical;min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px Inter,sans-serif;padding:8px 10px}
+.tut-n{font-size:12px;color:var(--mut);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ans .u{padding:0 12px;color:var(--mut);font-size:14px}
 .ans .ok .f{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
 .ans .ko .f{border-color:var(--ko);box-shadow:0 0 0 2px var(--ko)}
