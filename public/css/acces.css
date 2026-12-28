@@ -1,0 +1,81 @@
+/* Pages d'accès : identification, compte, gestion, textes légaux. Mêmes couleurs que le site. */
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/space-grotesk.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--card:light-dark(#fff,#0b3040);--soft:light-dark(#c9e6f0,#0f3a4c);--line:light-dark(#7fa9b8,#4d8298);--mut:light-dark(#3d5a66,#9cc0cd);--acc:#d3145c;--ko:light-dark(#b00d38,#ff8fb0);--ok:light-dark(#0a6b41,#4fd39a);--hd:#06222e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #ff2e7e;outline-offset:2px}
+
+/* Page d'identification : présentation à gauche, formulaire à droite */
+.acces{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.pres{background:var(--hd);color:#e6f4f9;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.pres h1{font-size:clamp(32px,4.4vw,56px);font-weight:700}
+.pres p{margin:0;max-width:52ch;color:#b9d6e0}
+.pres ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:52ch}
+.pres li{padding-left:18px;position:relative}
+.pres li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:3px;background:#ff2e7e}
+/* Extrait d'écriture comptable, comme dans les corrigés */
+.ecr{background:#fff;color:#06222e;border-radius:4px;border-collapse:collapse;width:100%;max-width:520px;font-size:15px}
+.ecr caption{caption-side:bottom;text-align:left;color:#9cc0cd;font-size:14px;padding-top:8px}
+.ecr th,.ecr td{padding:9px 12px;border-bottom:1px solid #c9e6f0;text-align:left;font-weight:400}
+.ecr thead th{font-weight:600;border-bottom:2px solid #06222e}
+.ecr .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecr .c{padding-left:32px}
+.ecr tr:last-child td,.ecr tr:last-child th{border-bottom:0}
+.form{padding:clamp(24px,5vw,64px);display:flex;align-items:center;justify-content:center}
+.form>div{width:100%;max-width:400px}
+.choix{display:flex;gap:20px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.choix a{padding:10px 0;min-height:44px;font-weight:600;text-decoration:none;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.choix a[aria-current]{color:var(--ink);border-color:var(--acc)}
+form{display:grid;gap:16px}
+form h2{font-size:28px}
+.champ{display:grid;gap:6px}
+.champ label{font-weight:600}
+.champ small{color:var(--mut);font-size:14px}
+.sais{display:flex;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.sais:focus-within{outline:3px solid #ff2e7e;outline-offset:1px}
+input:not([type=checkbox]){width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px Inter,sans-serif;padding:12px 14px;min-height:48px}
+.sais input:not([type=checkbox]){border:0;border-radius:0;outline:0}
+.sais button{border:0;background:none;color:var(--ink);font:600 14px Inter,sans-serif;padding:0 14px;cursor:pointer;min-height:44px;outline-offset:-3px}
+[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--ko)}
+.case{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;cursor:pointer}
+.case input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:var(--soft);color:var(--ink);font:600 16px Inter,sans-serif;padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.6;cursor:progress}
+.msg{margin:0;font-weight:600}.msg:empty{display:none}.msg.ko{color:var(--ko)}.msg.ok{color:var(--ok)}
+.prix{margin:0}.prix b{font:700 32px/1.1 "Space Grotesk",sans-serif;display:block}
+.aide{font-size:14px;color:var(--mut);margin:0}
+.pied{background:var(--hd);color:#b9d6e0;font-size:14px;padding:16px clamp(20px,5vw,72px);display:flex;flex-wrap:wrap;gap:4px 22px}
+.pied a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:860px){
+ .acces{grid-template-columns:minmax(0,1fr);align-content:start}
+ .pres{padding:24px 20px;gap:10px}.pres h1{font-size:30px}.pres ul,.pres .ecr{display:none}
+ .form{padding:20px 20px 36px;align-items:flex-start}
+}
+
+/* Pages de texte et de compte */
+.page{flex:1;width:100%;max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.page h1{font-size:clamp(28px,5vw,40px);margin:14px 0 18px}
+.page h2{font-size:21px;margin:34px 0 10px}
+.page p,.page li{max-width:70ch}
+.page form{max-width:400px;margin-top:12px}
+.etat{background:var(--card);border-radius:14px;padding:20px 22px}
+.etat p{margin:6px 0}.etat .gros{font:700 22px/1.25 "Space Grotesk",sans-serif}
+.rang{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.a-remplir{background:light-dark(#ffe3ee,#4a1027);padding:0 4px;border-radius:4px}
+dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:24px;max-width:min(460px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(3,24,32,.6)}
+dialog h2{margin:0 0 10px;font-size:22px}
+.large{max-width:1000px}
+.scroll{overflow-x:auto}
+.scroll table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+.scroll th,.scroll td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scroll .btn{font-size:14px;padding:6px 12px;min-height:40px;margin-right:6px}
+.champ.esp{gap:16px}
+.sais button{flex:none}
+.champ label.case{font-weight:400}
+dialog form{gap:14px}dialog form h2,dialog form p,dialog .rang{margin:0}

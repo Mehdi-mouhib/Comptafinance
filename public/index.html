@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion – Exercices compta-finance</title>
+<meta name="description" content="Exercices de comptabilité et de finance générés à l'infini, avec corrigés détaillés, pour le DCG, le DSCG et l'agrégation d'économie et gestion.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/acces.css">
+</head>
+<body>
+<main class="acces">
+ <section class="pres">
+  <h1>Exercices compta-finance</h1>
+  <p>Entraînement pour le DCG, le DSCG et l'agrégation d'économie et gestion, option B.</p>
+  <ul>
+   <li>42 thèmes sur trois niveaux, avec de nouveaux chiffres à chaque exercice</li>
+   <li>Réponses vérifiées aussitôt et corrigé détaillé</li>
+   <li>Épreuves blanches de 5 heures et parcours agrégation 2027</li>
+  </ul>
+  <!-- Extrait d'écriture, au format des corrigés du site -->
+  <table class="ecr">
+   <caption>Vente de marchandises, TVA à 20 %</caption>
+   <thead><tr><th scope="col">Compte</th><th scope="col" class="n">Débit</th><th scope="col" class="n">Crédit</th></tr></thead>
+   <tbody><tr><td>411 Clients</td><td class="n">1 200</td><td class="n"></td></tr>
+   <tr><td class="c">707 Ventes de marchandises</td><td class="n"></td><td class="n">1 000</td></tr>
+   <tr><td class="c">44571 TVA collectée</td><td class="n"></td><td class="n">200</td></tr></tbody>
+  </table>
+ </section>
+ <section class="form" aria-label="Accès au site"><div>
+  <nav class="choix" aria-label="Type d'accès"><a href="#connexion" id="l-con" aria-current="true">Se connecter</a><a href="#inscription" id="l-ins">Créer un accès</a></nav>
+  <form id="f-con">
+   <h2>Connexion</h2>
+   <p class="msg" id="m-con" role="alert"></p>
+   <div class="champ"><label for="c-pseudo">Pseudo</label><input id="c-pseudo" name="pseudo" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required></div>
+   <div class="champ"><label for="c-code">Code</label>
+     <div class="sais"><input id="c-code" name="code" type="password" autocomplete="current-password" maxlength="100" required><button type="button" data-voir="c-code" aria-pressed="false" aria-label="Afficher le code saisi">Afficher</button></div></div>
+   <button class="btn pri" type="submit">Se connecter</button>
+   <p class="aide">Code oublié ? Écrivez à l'adresse indiquée dans les <a href="/mentions-legales.html">mentions légales</a>, depuis l'adresse e-mail utilisée pour le paiement.</p>
+  </form>
+  <form id="f-ins" hidden>
+   <h2>Créer un accès</h2>
+   <p class="prix"><b id="p-prix"></b><span id="p-detail" role="status">Chargement du tarif…</span></p>
+   <div id="i-champs" class="champ esp">
+   <p class="msg" id="m-ins" role="alert"></p>
+   <div class="champ"><label for="i-pseudo">Pseudo</label><input id="i-pseudo" name="pseudo" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required aria-describedby="i-pseudo-a"><small id="i-pseudo-a">3 à 20 caractères. Évitez votre nom complet.</small></div>
+   <div class="champ"><label for="i-code">Code</label>
+     <div class="sais"><input id="i-code" name="code" type="password" autocomplete="new-password" minlength="6" maxlength="100" required aria-describedby="i-code-a"><button type="button" data-voir="i-code" aria-pressed="false" aria-label="Afficher le code saisi">Afficher</button></div><small id="i-code-a">6 caractères au moins, connus de vous seul.</small></div>
+   <label class="case" for="i-cgv"><input type="checkbox" id="i-cgv" name="cgv" required><span>J'accepte les <a href="/cgv.html" target="_blank" rel="noopener">conditions générales de vente</a> et je demande l'ouverture immédiate de mon accès. Je garde 14 jours pour me rétracter.</span></label>
+   <button class="btn pri" type="submit">Continuer vers le paiement</button>
+   <p class="aide">Paiement par carte sur la page sécurisée de Stripe.</p>
+   </div>
+  </form>
+  <noscript><p>Activez JavaScript pour vous connecter.</p></noscript>
+ </div></section>
+</main>
+<footer class="pied"><a href="/cgv.html">Conditions générales de vente</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a></footer>
+<script type="module" src="/js/identification.js"></script>
+</body>
+</html>

@@ -1,14 +1,26 @@
-# Configuration Netlify : aucune compilation, le site est déjà prêt.
+# Configuration Netlify
+# - public/  : pages visibles par tous (identification, CGV, mentions légales)
+# - netlify/ : code exécuté sur le serveur ; les exercices y sont enfermés
+#              et ne sont envoyés qu'aux comptes qui ont un accès actif.
 [build]
-  publish = "."
+  publish = "public"
+  command = "node --check netlify/functions/site.mjs"
 
-# En-têtes de sécurité et de cache
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# En-têtes de sécurité et de cache des pages publiques
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "SAMEORIGIN"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/fonts/*"
