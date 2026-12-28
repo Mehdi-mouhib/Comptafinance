@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte – Exercices compta-finance</title>
+<meta name="description" content="Gérer votre accès aux exercices.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/acces.css">
+</head>
+<body>
+<main class="page">
+ <p><a href="/exercices">← Exercices</a></p>
+ <h1>Mon compte</h1>
+ <p id="attente" role="status">Chargement…</p>
+ <div id="corps" hidden>
+  <section class="etat">
+   <p>Pseudo : <b id="pseudo"></b></p>
+   <p class="gros" id="e-gros"></p>
+   <p id="e-detail"></p>
+   <p class="msg" id="m-etat" role="status"></p>
+   <a id="l-accuse" download="accuse-retractation.txt" hidden>Télécharger l'accusé de réception</a>
+   <div class="rang"><a class="btn pri" id="b-exos" href="/exercices">Ouvrir les exercices</a><button class="btn" type="button" id="b-sortir">Se déconnecter</button></div>
+  </section>
+  <form id="f-payer" hidden>
+   <p class="prix"><b id="p-prix"></b><span id="p-detail"></span></p>
+   <div id="p-champs" class="champ esp">
+   <p class="msg" id="m-payer" role="alert"></p>
+   <label class="case" for="p-cgv"><input type="checkbox" id="p-cgv" name="cgv" required><span>J'accepte les <a href="/cgv.html" target="_blank" rel="noopener">conditions générales de vente</a> et je demande l'ouverture immédiate de mon accès. Je garde 14 jours pour me rétracter.</span></label>
+   <button class="btn pri" type="submit">Continuer vers le paiement</button></div>
+  </form>
+  <section id="s-resilier" hidden><h2>Résilier votre contrat</h2>
+   <p>L'abonnement s'arrête à la fin de la période déjà payée.</p><button class="btn" type="button" id="b-resilier">Résilier votre contrat</button></section>
+  <section id="s-retracter" hidden><h2>Droit de rétractation</h2>
+   <p>Pendant 14 jours après l'achat, vous pouvez changer d'avis sans donner de raison. Vous êtes remboursé intégralement.</p><button class="btn" type="button" id="b-retracter">Renoncer au contrat ici</button></section>
+  <h2>Changer de code</h2>
+  <form id="f-code"><p class="msg" id="m-code" role="alert"></p>
+   <div class="champ"><label for="k-code">Code actuel</label>
+     <div class="sais"><input id="k-code" name="code" type="password" autocomplete="current-password" maxlength="100" required><button type="button" data-voir="k-code" aria-pressed="false" aria-label="Afficher le code saisi">Afficher</button></div></div>
+   <div class="champ"><label for="k-nouveau">Nouveau code</label>
+     <div class="sais"><input id="k-nouveau" name="nouveau" type="password" autocomplete="new-password" minlength="6" maxlength="100" required aria-describedby="k-nouveau-a"><button type="button" data-voir="k-nouveau" aria-pressed="false" aria-label="Afficher le code saisi">Afficher</button></div><small id="k-nouveau-a">6 caractères au moins.</small></div>
+   <button class="btn" type="submit">Changer mon code</button></form>
+  <h2>Vos données</h2>
+  <p><a href="/api/export" download>Télécharger une copie de mes données</a></p>
+  <h2>Supprimer le compte</h2>
+  <form id="f-sup"><p class="msg" id="m-sup" role="alert"></p>
+   <div class="champ"><label for="s-code">Votre code, pour confirmer</label>
+     <div class="sais"><input id="s-code" name="code" type="password" autocomplete="current-password" maxlength="100" required><button type="button" data-voir="s-code" aria-pressed="false" aria-label="Afficher le code saisi">Afficher</button></div></div>
+   <button class="btn" type="submit">Supprimer mon compte</button></form>
+ </div>
+ <dialog id="dlg" aria-labelledby="d-titre"><form method="dialog"><h2 id="d-titre"></h2><p id="d-texte"></p><div class="rang"><button class="btn" value="non">Annuler</button><button class="btn pri" value="ok" id="d-ok"></button></div></form></dialog>
+</main>
+<footer class="pied"><a href="/cgv.html">Conditions générales de vente</a><a href="/mentions-legales.html">Mentions légales et confidentialité</a></footer>
+<script type="module" src="/js/compte.js"></script>
+</body>
+</html>

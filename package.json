@@ -1,0 +1,16 @@
+{
+  "name": "exercices-compta-finance",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test tests/parcours.test.mjs",
+    "local": "node tests/serveur-local.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@netlify/blobs": "11.1.15"
+  }
+}

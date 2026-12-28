@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion des accès</title>
+<meta name="description" content="Espace réservé à l’éditeur du site.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/acces.css">
+</head>
+<body>
+<main class="page large">
+ <h1>Gestion des accès</h1>
+ <form id="f-ges"><p class="msg" id="m-ges" role="alert"></p>
+  <div class="champ"><label for="g-cle">Code de gestion</label>
+     <div class="sais"><input id="g-cle" name="cle" type="password" autocomplete="off" maxlength="100" required><button type="button" data-voir="g-cle" aria-pressed="false" aria-label="Afficher le code saisi">Afficher</button></div></div>
+  <button class="btn pri" type="submit">Afficher les comptes</button></form>
+ <div id="zone" hidden>
+  <p class="msg" id="m-act" role="status"></p>
+  <h2>Offrir un accès</h2>
+  <form id="f-off"><div class="champ"><label for="o-pseudo">Pseudo</label><input id="o-pseudo" name="pseudo" autocomplete="off" autocapitalize="none" required aria-describedby="o-a"><small id="o-a">Si le pseudo n'existe pas, le compte est créé et un code s'affiche.</small></div><button class="btn" type="submit">Offrir l'accès</button></form>
+  <h2 id="nb"></h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="nb"><table><thead><tr><th scope="col">Pseudo</th><th scope="col">État</th><th scope="col">E-mail de paiement</th><th scope="col">Créé le</th><th scope="col">Actions</th></tr></thead><tbody id="liste"></tbody></table></div>
+ </div>
+</main>
+<script type="module" src="/js/gestion.js"></script>
+</body>
+</html>

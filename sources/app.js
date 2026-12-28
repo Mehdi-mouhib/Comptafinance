@@ -33,11 +33,27 @@ const findTh=(ue,th)=>findUE(ue).g.find(g=>g.id===th);
 // État de la page (sérialisable)
 let S={ue:'agregation',th:{},lv:2,seed:'24817',vals:{},checked:false,cor:false,
   ad:null,adScope:'all',sy:{cas:'diag',lv:2,seed:'31570'},ai:null,ep:{lv:3,seed:'52027',t0:null}};
-// Progression stockée dans ce navigateur : par thème (ue) et par thème + niveau (lv)
-const KEY='cf-prog-v1';
+// Progression par thème (ue) et par thème + niveau (lv). Version payante : le serveur fournit
+// COMPTE {pseudo, progression} et la garde avec le compte. Sinon : stockage dans ce navigateur.
+const KEY='cf-prog-v1',COMPTE=window.COMPTE||null;
 let PG={done:{},ue:{},lv:{}};
-try{PG=Object.assign(PG,JSON.parse(localStorage.getItem(KEY)||'{}'));PG.lv=PG.lv||{}}catch(e){}
-const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify(PG))}catch(e){}};
+try{PG=Object.assign(PG,COMPTE?COMPTE.progression:JSON.parse(localStorage.getItem(KEY)||'{}'));PG.lv=PG.lv||{}}catch(e){}
+const saveP=remise=>{if(COMPTE)return envoyerP(remise);try{localStorage.setItem(KEY,JSON.stringify(PG))}catch(e){}};
+// Envoi au serveur, un à la fois ; en cas de coupure, nouvel essai toutes les 20 secondes
+let envoi={cours:false,attente:false,remise:false,minuteur:null};
+async function envoyerP(remise){
+  if(remise)envoi.remise=true;
+  if(envoi.cours){envoi.attente=true;return}
+  clearTimeout(envoi.minuteur);envoi.cours=true;envoi.attente=false;const rz=envoi.remise;envoi.remise=false;let ok=false;
+  try{
+    const corps=JSON.stringify({progression:PG,remise:rz});
+    const r=await fetch('/api/progression',{method:'PUT',headers:{'Content-Type':'application/json'},body:corps,keepalive:corps.length<50000});
+    if(r.status===401||r.status===402){location.href=r.status===401?'/?motif=session':'/compte.html';return}
+    ok=r.ok;
+  }catch(e){}
+  envoi.cours=false;$('sauve').textContent=ok?'':'Progression non enregistrée : vérifiez votre connexion internet.';
+  if(!ok){envoi.remise=envoi.remise||rz;envoi.minuteur=setTimeout(envoyerP,20000)}else if(envoi.attente)envoyerP();
+}
 let EX=null,CUR=null; // exercice affiché et ses coordonnées
 const VIEWS=['agregation','methode','epreuve','cible','synthese','progression'];
 
@@ -265,7 +281,7 @@ function renderProg(){
   const rows=UES.map(u=>{let n=0,ok=0,tot=0;const th=PG.ue[u.id]||{};for(const t in th){n+=th[t].n;ok+=th[t].ok;tot+=th[t].tot}const pc=tot?ok/tot:0;
     return`<div class="prow"><div><b>${u.code}</b><br><span class="note">${n} exercice${n>1?'s':''}</span></div><div class="ptrack" title="Réponses justes"><i style="width:${Math.round(pc*100)}%"></i></div><div class="n"><b>${tot?Math.round(pc*100)+' %':'–'}</b></div></div>`+
      u.g.map(g=>{const p=th[g.id];if(!p)return'';const q=p.tot?p.ok/p.tot:0;return`<div class="prow"><div class="note">${g.t} · niveau conseillé : ${NIV[recLv(u.id,g.id)-1].toLowerCase()}</div><div class="ptrack"><i style="width:${Math.round(q*100)}%"></i></div><div class="note">${p.n} · ${Math.round(q*100)} %</div></div>`}).join('')}).join('');
-  $('app').innerHTML=`<article class="ex"><h2>Votre progression</h2><p class="note">Part des réponses chiffrées justes lors de la première vérification de chaque exercice (les cas de synthèse comptent pour chacun de leurs thèmes). Les données restent dans ce navigateur.</p><div class="prog">${rows}</div><p style="margin-top:22px"><button class="btn" id="b-reset">Remettre la progression à zéro</button></p></article>`;
+  $('app').innerHTML=`<article class="ex"><h2>Votre progression</h2><p class="note">Part des réponses chiffrées justes lors de la première vérification de chaque exercice (les cas de synthèse comptent pour chacun de leurs thèmes). ${COMPTE?'Elles sont enregistrées avec votre compte et vous suivent d\'un appareil à l\'autre.':'Les données restent dans ce navigateur.'}</p><div class="prog">${rows}</div><p style="margin-top:22px"><button class="btn" id="b-reset">Remettre la progression à zéro</button></p></article>`;
 }
 /* ---------- Navigation et événements ---------- */
 function snap(){window.claude?.hot?.snapshot?.(()=>S)}
@@ -294,7 +310,7 @@ function bind(){
     else if(t.id==='b-mix'){const u=findUE(S.ue);S.th[u.id]=u.g[Math.floor(Math.random()*u.g.length)].id;S.lv=1+Math.floor(Math.random()*3);fresh()}
     else if(t.id==='b-chk'){S.checked=true;check(true);snap()}
     else if(t.id==='b-cor'){S.cor=!S.cor;$('cor').hidden=!S.cor;t.textContent=(S.cor?'Masquer':'Afficher')+' le corrigé';t.setAttribute('aria-expanded',S.cor);if(S.checked)check(false);if(S.cor)$('cor').scrollIntoView({block:'start'});snap()}
-    else if(t.id==='b-reset'){PG={done:{},ue:{},lv:{}};saveP();render()}
+    else if(t.id==='b-reset'){PG={done:{},ue:{},lv:{}};saveP(true);render()}
   });
   document.addEventListener('input',e=>{if(/^a\d+$/.test(e.target.id)){S.vals[e.target.id]=e.target.value;snap()}});
   document.addEventListener('change',e=>{
