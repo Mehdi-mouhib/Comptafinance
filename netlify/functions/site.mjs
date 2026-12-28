@@ -7,6 +7,7 @@ import { configure, tarif } from '../lib/stripe.mjs';
 import { Refus, accesOuvert, clePseudo, codeJuste, compteDeSession, controlerCode, creerCompte, effacerCompte, empreinte, limiter, lireCompte,
   majCompte, ouvrirPaiement, ouvrirSession, peutSeRetracter, resilier, retracter, sha, verifierAcces, DUREE_SESSION } from '../lib/comptes.mjs';
 import { fusionner, nettoyer } from '../lib/progression.mjs';
+import { quota, repondre, resteTuteur, tuteurActif } from '../lib/tuteur.mjs';
 
 export const config = { path: ['/api/*', '/exercices'] };
 
@@ -47,7 +48,7 @@ const actions = {
   'GET offre': async () => {
     if (!configure()) return json({ ouvert: false });
     const p = await tarif();
-    return json({ ouvert: true, montant: p.unit_amount, devise: p.currency, type: p.type === 'recurring' ? 'abonnement' : 'unique', intervalle: p.recurring?.interval || null, nb: p.recurring?.interval_count || 1 });
+    return json({ ouvert: true, tuteur: tuteurActif() ? quota() : 0, montant: p.unit_amount, devise: p.currency, type: p.type === 'recurring' ? 'abonnement' : 'unique', intervalle: p.recurring?.interval || null, nb: p.recurring?.interval_count || 1 });
   },
   'POST inscription': async (req, ip, origine) => {
     const d = await corps(req); exigerCGV(d);
@@ -89,6 +90,13 @@ const actions = {
     await modifier('progressions', c.cle, p => d.remise === true ? nettoyer(d.progression) : fusionner(p, d.progression));
     return json({ ok: true });
   },
+  'POST tuteur': async req => {
+    const c = await verifierAcces(await connecte(req));
+    if (!accesOuvert(c)) throw new Refus(402, 'Votre accès n\'est pas actif.');
+    const d = await corps(req);
+    await limiter('tuteur/' + c.cle, 6, 60e3);
+    return repondre(c, d);
+  },
   'POST code': async (req, ip) => {
     const c = await connecte(req), d = await corps(req);
     await confirmerCode(c, d.code, ip); controlerCode(d.nouveau, c.pseudo);
@@ -106,7 +114,7 @@ const actions = {
   // Copie de toutes les données de la personne (RGPD), sans les éléments secrets
   'GET export': async req => {
     const { sel, hash, sessions, ...c } = await connecte(req);
-    return json({ compte: c, appareilsConnectes: sessions.length, progression: await lire('progressions', c.cle) }, 200, { 'Content-Disposition': 'attachment; filename="mes-donnees.json"' });
+    return json({ compte: c, appareilsConnectes: sessions.length, progression: await lire('progressions', c.cle), questionsAuTuteur: await lire('tuteur', c.cle) }, 200, { 'Content-Disposition': 'attachment; filename="mes-donnees.json"' });
   },
   /* Espace de gestion de l'éditeur, protégé par le réglage ADMIN_CODE (12 caractères au moins) */
   'POST gestion': async (req, ip) => {
@@ -142,7 +150,8 @@ async function exercices(req) {
   c = await verifierAcces(c);
   if (!accesOuvert(c)) return versPage('/compte.html');
   // « < » est neutralisé pour que les données ne puissent jamais fermer la balise script
-  const donnees = JSON.stringify({ pseudo: c.pseudo, progression: nettoyer(await lire('progressions', c.cle)) }).replace(/</g, '\\u003c');
+  const tuteur = tuteurActif() ? { reste: await resteTuteur(c.cle), quota: quota() } : null;
+  const donnees = JSON.stringify({ pseudo: c.pseudo, tuteur, progression: nettoyer(await lire('progressions', c.cle)) }).replace(/</g, '\\u003c');
   return new Response(contenu.replace('<!--COMPTE-->', () => `<script>window.COMPTE=${donnees}</script>`), { headers: {
     'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'same-origin',

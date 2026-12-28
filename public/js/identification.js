@@ -22,5 +22,6 @@ surEnvoi($('f-ins'), $('m-ins'), async () => {
 api('GET', 'offre').then(o => {
   if (!o.ouvert) return fermer('Les inscriptions ne sont pas encore ouvertes.');
   const t = texteOffre(o); $('p-prix').textContent = t.prix; $('p-detail').textContent = t.detail;
+  if (o.tuteur) { $('li-tut').textContent = `Tuteur IA : ${o.tuteur} questions par mois sur vos exercices et vos erreurs`; $('li-tut').hidden = false; }
 }).catch(() => fermer('Le tarif ne peut pas être affiché pour le moment. Réessayez dans quelques minutes.'));
 function fermer(texte) { $('p-prix').textContent = ''; $('p-detail').textContent = texte; $('i-champs').hidden = true; }

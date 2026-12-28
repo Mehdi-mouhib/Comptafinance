@@ -7,7 +7,7 @@ Site d'entraînement en comptabilité et finance (DCG, DSCG, agrégation d'écon
 - `public/` : les pages visibles par tous (identification, « Mon compte », gestion, CGV, mentions légales).
 - `netlify/` : le code du serveur. Les exercices sont dans `netlify/lib/contenu.mjs` et ne sont envoyés qu'aux comptes dont l'accès est actif.
 - `sources/` : les fichiers de travail des exercices.
-- `tests/` : les essais automatiques, avec un faux Stripe.
+- `tests/` : les essais automatiques, avec un faux Stripe et un faux Claude.
 
 **Ce dépôt doit être privé** : tant qu'il est public, n'importe qui peut lire les exercices sans payer.
 
@@ -25,8 +25,9 @@ Site d'entraînement en comptabilité et finance (DCG, DSCG, agrégation d'écon
 | `ADMIN_CODE` | un code long de votre choix (12 caractères au moins) pour la page `/gestion.html` |
 
 5. Relancer un déploiement (Deploys > Trigger deploy), puis tester un achat avec la carte de test Stripe `4242 4242 4242 4242`.
-6. Compléter les passages surlignés de `public/cgv.html` et `public/mentions-legales.html`.
-7. Passer Stripe en mode réel : recréer le tarif, remplacer les deux valeurs Stripe dans Netlify, redéployer. Dans Stripe, activer les e-mails de reçu et de remboursement (Paramètres > E-mails clients).
+6. **Tuteur IA** (facultatif) : sur platform.claude.com, créer un compte, acheter un petit crédit, laisser la recharge automatique désactivée et fixer un plafond de dépense mensuel, puis créer une clé API. L'ajouter dans Netlify sous le nom `TUTEUR_CLE_CLAUDE`, puis redéployer. Sans cette clé, le tuteur reste masqué. `TUTEUR_QUOTA` (facultatif) change le nombre de questions par mois et par abonné, 100 par défaut ; dans ce cas, modifier aussi l'article 2 des CGV.
+7. Compléter les passages surlignés de `public/cgv.html` et `public/mentions-legales.html`.
+8. Passer Stripe en mode réel : recréer le tarif, remplacer les deux valeurs Stripe dans Netlify, redéployer. Dans Stripe, activer les e-mails de reçu et de remboursement (Paramètres > E-mails clients).
 
 Ne jamais écrire ces clés dans les fichiers du dépôt.
 

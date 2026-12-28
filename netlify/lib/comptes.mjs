@@ -186,5 +186,6 @@ export async function effacerCompte(c) {
   }
   if (c.stripe.abonnement && c.actif) await stripe('DELETE', 'subscriptions/' + c.stripe.abonnement);
   await supprimer('progressions', c.cle);
+  await supprimer('tuteur', c.cle);
   await supprimer('comptes', c.cle);
 }
